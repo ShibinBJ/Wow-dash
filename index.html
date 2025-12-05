@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      .swiper-wrapper {
+width: 100%;
+height: max-content !important;
+padding-bottom: 64px !important;
+-webkit-transition-timing-function: linear !important;
+transition-timing-function: linear !important;
+position: relative;
+}
+.swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+background: #4F46E5 !important;
+}
+
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+  <!--Header-->
+     <nav>
+      <div class="w-full bg-white fixed flex gap-[30px]">
+      <img class="ps-5 py-4 lg:pe-[130px] sm:pe-[10px] border hidden sm:hidden lg:block"  src="https://wowdash.wowtheme7.com/demo/assets/images/logo.png" alt="">
+      <button class="ms-1 lg:ms-0"><img src="https://cdn2.iconfinder.com/data/icons/most-useful-icons-4/50/HAMBURGER_MENU-512.png" height="25px" width="35px"></button>
+      <div class="hidden sm:hidden lg:block">
+        <span class="inline-flex border h-[42px] mt-4 rounded-md bg-gray-100">
+        <img src="https://icon-library.com/images/search-icon-svg/search-icon-svg-28.jpg" height="30px" width="45px" alt="">
+        <input type="search" class="h-[40px] w-[345px] ms-2  bg-gray-100" placeholder="Search">
+      </span>
+      </div>
+      
+      <div class="flex gap-4 lg:ms-[800px] ms-[150px]">
+        <div class="h-[35px] w-[35px] bg-gray-200 rounded-full mt-4">
+        <img class="mt-1 ms-1" src="https://www.svgrepo.com/show/508188/sun.svg" height="25px" width="25px" alt=""></div>
+      <div class="h-[35px] w-[35px] bg-gray-200 rounded-full mt-4">
+        <img class="mt-1 ms-1" src="https://www.svgrepo.com/show/242307/united-states-of-america-united-states.svg" height="25px" width="25px" alt=""></div>
+      <div class="h-[35px] w-[35px] bg-gray-200 rounded-full mt-4">
+        <img class="mt-1 ms-1" src="https://www.svgrepo.com/show/533194/mail-alt.svg" height="25px" width="25px" alt=""></div>
+      <div class="h-[35px] w-[35px] bg-gray-200 rounded-full mt-4">
+        <img class="mt-1 ms-1" src="https://www.svgrepo.com/show/532088/bell.svg" height="25px" width="25px" alt=""></div>
+         <div class="mt-4">
+        <img src="https://www.pngall.com/wp-content/uploads/5/Profile-Avatar-PNG.png" height="35px" width="35px" alt=""></div>
+      </div>
+
+      </div>
+    </nav>
+<!--Sidebar-->
+  <div class="flex">
+    <div class="border w-[20%]  h-[956px] overflow-auto hidden sm:hidden lg:block ">
+      <div class="dropdown">
+        <button id="dropdownButton" class="bg-blue-500 text-white text-[18px] rounded-md p-3 mt-[90px] ms-5">Dashboard<span class="ms-[150px]">⌵</span></button>
+        <ul id="dropdownMenu" class="dropdown-menu ms-20 text-[16px] text-gray-500">
+          <li class=" block flex gap-2 mt-4"><div class=" h-2 w-2 rounded-full bg-sky-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="index.html">AI</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-yellow-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">CRM</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-blue-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">eCommerce</a></li>
+          <li class="flex gap-2 mt-4  bg-sky-100 rounded-md"><div class="h-2 w-2 rounded-full bg-red-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Cryptocurrency</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-green-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Investment</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-violet-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">LMS</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-blue-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">NFT & Gaming</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-red-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Medical</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-violet-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Analytics</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-yellow-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">POS & Inventory</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-green-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Finance & Banking</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-red-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Booking System</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-blue-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Help Desk</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-yellow-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Podcast</a></li>
+          <li class="flex gap-2 mt-4"><div class="h-2 w-2 rounded-full bg-violet-500 mt-2"></div><a class="hover:text-sky-500 font-medium" href="#">Project Management</a></li>
+        </ul>
+      </div>
+      <script>
+        const button = document.getElementById('dropdownButton');
+const menu = document.getElementById('dropdownMenu');
+
+button.addEventListener('click', () => {
+  menu.classList.toggle('hidden');
+});
+      </script>
+
+      <p class="mt-4 text-gray-500 text-[18px] font-medium ms-5">Application</p>
+      <ul class="text-[16px] ms-9">
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/502648/email.svg" height="25px" width="25px">Email</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/526897/chat-round-dots.svg" height="25px" width="25px">Chat</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/447926/calender.svg" height="25px" width="25px">Calender</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/356557/maps.svg" height="25px" width="25px">Kanban</li>
+      <div><li id="db1" class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/487480/invoice-paper.svg" height="25px" width="25px">Invoice<span class="ms-[120px]">❯</span></li>
+      </div>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/510167/robot.svg" height="25px" width="25px">AI Application <span class="ms-[65px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/532401/bitcoin-circle.svg" height="25px" width="25px">Crypto Currency<span class="ms-[48px]">❯</span></li>
+    </ul>
+
+    <p class="mt-4 text-gray-500 text-[18px] font-medium ms-5">UI Elements</p>
+      <ul class="text-[16px] ms-9">
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/532814/folder-check.svg" height="25px" width="25px">Components<span class="ms-[75px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/418978/list-paper-school.svg" height="25px" width="25px">Forms<span class="ms-[127px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/449275/storage.svg" height="25px" width="25px">Table<span class="ms-[134px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/521550/chart-pie.svg" height="25px" width="25px">Chart<span class="ms-[131px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/530065/widget-add.svg" height="25px" width="25px">Widgets<span class="ms-[108px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/532390/users.svg" height="25px" width="25px">Users</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/532395/user-shield-alt.svg" height="25px" width="25px">Role & Access<span class="ms-[64px]">❯</span></li>
+    </ul>
+
+    <p class="mt-4 text-gray-500 text-[18px] font-medium ms-5">Application</p>
+      <ul class="text-[16px] ms-9">
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500  font-medium"><img src="https://www.svgrepo.com/show/457091/user-check.svg" height="25px" width="25px">Authentication<span class="ms-[60px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/525916/gallery.svg" height="25px" width="25px">Gallery<span class="ms-[123px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/425357/pricetag.svg" height="25px" width="25px">Pricing</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/478487/blog.svg" height="25px" width="25px">Blog<span class="ms-[141px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/533052/star.svg" height="25px" width="25px">Testimonial</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/487366/faq.svg" height="25px" width="25px">FAQs</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/521637/emoji-neutral.svg" height="25px" width="25px">Error Pages<span class="ms-[84px]">❯</span></li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/344701/credit-card-2-front.svg" height="25px" width="25px">terms & Conditions</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/524897/rocket.svg" height="25px" width="25px">Coming Soon</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/142352/access-denied.svg" height="25px" width="25px">Access Denied</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/456615/hammer-tool.svg" height="25px" width="25px">Maintenance</li>
+      <li class="flex mt-6 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/221645/blank-page-list.svg" height="25px" width="25px">Blank Page</li>
+      <li class="flex mt-6 mb-5 text-gray-500 gap-3 hover:text-sky-500 font-medium"><img src="https://www.svgrepo.com/show/502825/settings-2.svg" height="25px" width="25px">Settings<span class="ms-[111px]">❯</li>
+    </ul>
+    </div>
+
+    <div class="w-full bg-gray-100">
+<!--Dashboard-->
+     <div class="w-[100%] mt-[70px] h-[50px] bg-gray-100 h-[886px] overflow-auto">
+      <div class="flex mt-4 ms-6">
+        <div class="text-[25px]  font-medium">Dashboard</div>
+        <div class="text-gray-500 flex justify-end w-full me-7 mt-2 gap-1"><img class="h-[20px] mt-[1px]" src="https://cdn3.iconfinder.com/data/icons/basic-shapes-2/32/pentagon-512.png"><span>Dashboard-Cryptocray</span></div>
+      </div>
+
+    <div class="grid grid-cols-10 gap-6 mx-5 mt-5">
+        <div class="col-span-12 lg:col-span-2 rounded-xl bg-gradient-to-r from-white to-orange-100 border relative">
+            <div>
+              <div class="flex gap-3 ms-5 mt-4">
+                <div><img class="mt-[10px] " src="https://i.imgflip.com/5vxxp2.png" height="45px" width="45px" alt=""></div>
+                <div class="text-gray-500 font-medium"><span class="text-[20px] font-medium text-black">Bitcoin</span><br> BTC</div>
+                <div id="coin" class="absolute mt-0 lg:ms-28 ms-[250px]">
+                  <script>
+                    var options = {
+          series: [{
+            name: "Desktops",
+            data: [10, 21, 15, 51, 30]
+        }],
+          chart: {
+          height: 150,
+          width:150,
+          type: 'line',
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'straight'
+        },
+        grid: {
+          row: {
+            colors: ['#f3f3f3', 'transparent'],
+            opacity: 0.5
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#coin"), options);
+        chart.render();
+
+                  </script>
+                </div>
+            </div>  
+            <div class="flex ms-5 mt-3 mb-4">
+                <div><span class="text-[25px] font-medium">$45,138</span><br><span class="text-green-500">+ 27% </span></div>
+                
+            </div>
+            </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-2 rounded-xl bg-gradient-to-r from-white to-violet-100 border relative">
+            <div class="flex gap-3 ms-5 mt-4">
+                <div><img class="mt-[10px] " src="https://www.citypng.com/public/uploads/preview/ethereum-eth-round-logo-icon-png-701751694969815akblwl2552.png" height="45px" width="45px" alt=""></div>
+                <div class="text-gray-500 font-medium"><span class="text-[20px] font-medium text-black">Ethereum</span><br> ETH</div>
+                <div id="eth" class="absolute mt-0 lg:ms-28 ms-[250px]">
+                  <script>
+                    var options = {
+          series: [{
+            name: "Desktops",
+            data: [10, 41, 35, 51, 49]
+        }],
+          chart: {
+          height: 150,
+          width:150,
+          type: 'line',
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'straight'
+        },
+        grid: {
+          row: {
+            colors: ['#f3f3f3', 'transparent'], 
+            opacity: 0.5
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#eth"), options);
+        chart.render();
+
+                  </script>
+                </div>
+            </div>  
+            <div class="flex ms-5 mt-3 mb-4">
+                <div><span class="text-[25px] font-medium">$45,138</span><br><span class="text-red-500">- 27% </span></div>
+            </div>  
+        </div>
+
+        <div class="col-span-12 lg:col-span-2 rounded-xl bg-gradient-to-r from-white to-pink-100 border relative">
+            <div class="flex gap-3 ms-5 mt-4">
+                <div><img class="mt-[10px] " src="https://www.liblogo.com/img-logo/so2809s56c-solana-logo-solana-crypto-logo-png-file-png-all.png" height="45px" width="45px" alt=""></div>
+                <div class="text-gray-500 font-medium"><span class="text-[20px] font-medium text-black">Solana</span><br> SOL</div>
+                <div id="sol" class="absolute mt-0 lg:ms-28 ms-[250px]">
+                  <script>
+                    var options = {
+          series: [{
+            name: "Desktops",
+            data: [10, 41, 21, 41, 21]
+        }],
+          chart: {
+          height: 150,
+          width:150,
+          type: 'line',
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'straight'
+        },
+        grid: {
+          row: {
+            colors: ['#f3f3f3', 'transparent'], 
+            opacity: 0.5
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#sol"), options);
+        chart.render();
+
+                  </script>
+                </div>
+            </div>  
+            <div class="flex ms-5 mt-3 mb-4">
+                <div><span class="text-[25px] font-medium">$45,138</span><br><span class="text-green-500">+ 27% </span></div>
+            </div>  
+        </div>
+
+        <div class="col-span-12 lg:col-span-2 rounded-xl bg-gradient-to-r from-white to-sky-100 border relative">
+            <div class="flex gap-3 ms-5 mt-4">
+                <div><img class="mt-[10px] " src="https://assets-cdn.trustwallet.com/blockchains/litecoin/info/logo.png" height="45px" width="45px" alt=""></div>
+                <div class="text-gray-500 font-medium"><span class="text-[20px] font-medium text-black">Litecoin</span><br> LTE</div>
+                <div id="lte" class="absolute mt-0 lg:ms-28 ms-[250px]">
+                  <script>
+                    var options = {
+          series: [{
+            name: "Desktops",
+            data: [10, 41, 21, 51, 70]
+        }],
+          chart: {
+          height: 150,
+          width:150,
+          type: 'line',
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'straight'
+        },
+        grid: {
+          row: {
+            colors: ['#f3f3f3', 'transparent'], 
+            opacity: 0.5
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#lte"), options);
+        chart.render();
+
+                  </script>
+                </div>
+            </div>  
+            <div class="flex ms-5 mt-3 mb-4">
+                <div><span class="text-[25px] font-medium">$45,138</span><br><span class="text-green-500">+ 27% </span></div>
+            </div>  
+        </div>
+
+        <div class="col-span-12 lg:col-span-2 rounded-xl bg-gradient-to-r from-white to-yellow-100 border relative">
+            <div class="flex gap-3 ms-5 mt-4">
+                <div><img class="mt-[10px] " src="https://altcoinsbox.com/wp-content/uploads/2023/01/dogecoin-logo.png" height="45px" width="45px" alt=""></div>
+                <div class="text-gray-500 font-medium"><span class="text-[20px] font-medium text-black">Dogecoin</span><br> DOGE</div>
+                <div id="doge" class="absolute mt-0 lg:ms-28 ms-[250px]">
+                  <script>
+                    var options = {
+          series: [{
+            name: "Desktops",
+            data: [10, 40, 20, 30, 10]
+        }],
+          chart: {
+          height: 150,
+          width:150,
+          type: 'line',
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'straight'
+        },
+        grid: {
+          row: {
+            colors: ['#f3f3f3', 'transparent'], 
+            opacity: 0.5
+          },
+        },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#doge"), options);
+        chart.render();
+
+                  </script>
+                </div>
+            </div>  
+            <div class="flex ms-5 mt-3 mb-4">
+                <div><span class="text-[25px] font-medium">$45,138</span><br><span class="text-green-500">+ 27% </span></div>
+            </div>  
+        </div>
+        
+            </div>
+
+<!--Coin Analatics 1-->
+    <div class="grid grid-cols-12 bg-gray-100">
+        <div class=" col-span-12 lg:col-span-8 bg-gray-100 rounded-xl mt-6">
+          <div class=" bg-white  mx-4 rounded-xl h-[500px] relative">
+            <div class="flex mx-5">
+                <div class="w-[40%]"><p class="font-medium text-[19px] mt-6">Coin Analytics</p></div>
+
+                <div class="w-[30%] justify-between gap-1 flex mt-6" >
+                  <div><input type="radio"><span class="ms-2 font-medium text-gray-500">BTC</span></div>
+                  <div><input type="radio"><span class="ms-2 font-medium text-gray-500">BTH</span></div>
+                  <div><input type="radio"><span class="ms-2 font-medium text-gray-500">SOL</span></div>
+                  <div><input type="radio"><span class="ms-2 font-medium text-gray-500">LTE</span></div>
+                </div>
+
+                <div  class="w-[30%] flex justify-end mt-5">
+                    <div><button class="rounded-md border px-5 py-1">Yearly</button></div>
+                </div>
+            </div> 
+            <div class="mt-2">
+                <span class="font-medium text-[25px] ms-5">$25,000</span><span class="text-gray-500 text-[15px] ms-2">Bitcoin (BTC)</span><span class=" ms-1 text-green-500 border rounded-xl bg-green-100 px-3 py-[2px]">10%</span></div> 
+
+             <div id="candle">
+                <div>
+                  <script>
+                    var options = {
+          series: [{
+          data: [{
+              x: new Date(1538778600000),
+              y: [6629.81, 6650.5, 6623.04, 6633.33]
+            },
+            {
+              x: new Date(1538780400000),
+              y: [6632.01, 6643.59, 6620, 6630.11]
+            },
+            {
+              x: new Date(1538782200000),
+              y: [6630.71, 6648.95, 6623.34, 6635.65]
+            },
+            {
+              x: new Date(1538784000000),
+              y: [6635.65, 6651, 6629.67, 6638.24]
+            },
+            {
+              x: new Date(1538785800000),
+              y: [6638.24, 6640, 6620, 6624.47]
+            },
+            {
+              x: new Date(1538787600000),
+              y: [6624.53, 6636.03, 6621.68, 6624.31]
+            },
+            {
+              x: new Date(1538789400000),
+              y: [6624.61, 6632.2, 6617, 6626.02]
+            },
+            {
+              x: new Date(1538791200000),
+              y: [6627, 6627.62, 6584.22, 6603.02]
+            },
+            {
+              x: new Date(1538793000000),
+              y: [6605, 6608.03, 6598.95, 6604.01]
+            },
+            {
+              x: new Date(1538794800000),
+              y: [6604.5, 6614.4, 6602.26, 6608.02]
+            },
+            {
+              x: new Date(1538796600000),
+              y: [6608.02, 6610.68, 6601.99, 6608.91]
+            },
+            {
+              x: new Date(1538798400000),
+              y: [6608.91, 6618.99, 6608.01, 6612]
+            },
+            {
+              x: new Date(1538800200000),
+              y: [6612, 6615.13, 6605.09, 6612]
+            },
+            {
+              x: new Date(1538802000000),
+              y: [6612, 6624.12, 6608.43, 6622.95]
+            },
+            {
+              x: new Date(1538803800000),
+              y: [6623.91, 6623.91, 6615, 6615.67]
+            },
+            {
+              x: new Date(1538805600000),
+              y: [6618.69, 6618.74, 6610, 6610.4]
+            },
+            {
+              x: new Date(1538807400000),
+              y: [6611, 6622.78, 6610.4, 6614.9]
+            },
+            {
+              x: new Date(1538809200000),
+              y: [6614.9, 6626.2, 6613.33, 6623.45]
+            },
+            {
+              x: new Date(1538811000000),
+              y: [6623.48, 6627, 6618.38, 6620.35]
+            },
+            {
+              x: new Date(1538812800000),
+              y: [6619.43, 6620.35, 6610.05, 6615.53]
+            },
+            {
+              x: new Date(1538814600000),
+              y: [6615.53, 6617.93, 6610, 6615.19]
+            },
+            {
+              x: new Date(1538816400000),
+              y: [6615.19, 6621.6, 6608.2, 6620]
+            },
+            {
+              x: new Date(1538818200000),
+              y: [6619.54, 6625.17, 6614.15, 6620]
+            },
+            {
+              x: new Date(1538820000000),
+              y: [6620.33, 6634.15, 6617.24, 6624.61]
+            },
+            {
+              x: new Date(1538821800000),
+              y: [6625.95, 6626, 6611.66, 6617.58]
+            },
+            {
+              x: new Date(1538823600000),
+              y: [6619, 6625.97, 6595.27, 6598.86]
+            },
+            {
+              x: new Date(1538825400000),
+              y: [6598.86, 6598.88, 6570, 6587.16]
+            },
+            {
+              x: new Date(1538827200000),
+              y: [6588.86, 6600, 6580, 6593.4]
+            },
+            {
+              x: new Date(1538829000000),
+              y: [6593.99, 6598.89, 6585, 6587.81]
+            },
+            {
+              x: new Date(1538830800000),
+              y: [6587.81, 6592.73, 6567.14, 6578]
+            },
+            {
+              x: new Date(1538832600000),
+              y: [6578.35, 6581.72, 6567.39, 6579]
+            },
+            {
+              x: new Date(1538834400000),
+              y: [6579.38, 6580.92, 6566.77, 6575.96]
+            },
+            {
+              x: new Date(1538836200000),
+              y: [6575.96, 6589, 6571.77, 6588.92]
+            },
+            {
+              x: new Date(1538838000000),
+              y: [6588.92, 6594, 6577.55, 6589.22]
+            },
+            {
+              x: new Date(1538839800000),
+              y: [6589.3, 6598.89, 6589.1, 6596.08]
+            },
+            {
+              x: new Date(1538841600000),
+              y: [6597.5, 6600, 6588.39, 6596.25]
+            },
+            {
+              x: new Date(1538843400000),
+              y: [6598.03, 6600, 6588.73, 6595.97]
+            },
+            {
+              x: new Date(1538845200000),
+              y: [6595.97, 6602.01, 6588.17, 6602]
+            },
+            {
+              x: new Date(1538847000000),
+              y: [6602, 6607, 6596.51, 6599.95]
+            },
+            {
+              x: new Date(1538848800000),
+              y: [6600.63, 6601.21, 6590.39, 6591.02]
+            },
+            {
+              x: new Date(1538850600000),
+              y: [6591.02, 6603.08, 6591, 6591]
+            },
+            {
+              x: new Date(1538852400000),
+              y: [6591, 6601.32, 6585, 6592]
+            },
+            {
+              x: new Date(1538854200000),
+              y: [6593.13, 6596.01, 6590, 6593.34]
+            },
+            {
+              x: new Date(1538856000000),
+              y: [6593.34, 6604.76, 6582.63, 6593.86]
+            },
+            {
+              x: new Date(1538857800000),
+              y: [6593.86, 6604.28, 6586.57, 6600.01]
+            },
+            {
+              x: new Date(1538859600000),
+              y: [6601.81, 6603.21, 6592.78, 6596.25]
+            },
+            {
+              x: new Date(1538861400000),
+              y: [6596.25, 6604.2, 6590, 6602.99]
+            },
+            {
+              x: new Date(1538863200000),
+              y: [6602.99, 6606, 6584.99, 6587.81]
+            },
+            {
+              x: new Date(1538865000000),
+              y: [6587.81, 6595, 6583.27, 6591.96]
+            },
+            {
+              x: new Date(1538866800000),
+              y: [6591.97, 6596.07, 6585, 6588.39]
+            },
+            {
+              x: new Date(1538868600000),
+              y: [6587.6, 6598.21, 6587.6, 6594.27]
+            },
+            {
+              x: new Date(1538870400000),
+              y: [6596.44, 6601, 6590, 6596.55]
+            },
+            {
+              x: new Date(1538872200000),
+              y: [6598.91, 6605, 6596.61, 6600.02]
+            },
+            {
+              x: new Date(1538874000000),
+              y: [6600.55, 6605, 6589.14, 6593.01]
+            },
+            {
+              x: new Date(1538875800000),
+              y: [6593.15, 6605, 6592, 6603.06]
+            },
+            {
+              x: new Date(1538877600000),
+              y: [6603.07, 6604.5, 6599.09, 6603.89]
+            },
+            {
+              x: new Date(1538879400000),
+              y: [6604.44, 6604.44, 6600, 6603.5]
+            },
+            {
+              x: new Date(1538881200000),
+              y: [6603.5, 6603.99, 6597.5, 6603.86]
+            },
+            {
+              x: new Date(1538883000000),
+              y: [6603.85, 6605, 6600, 6604.07]
+            },
+            {
+              x: new Date(1538884800000),
+              y: [6604.98, 6606, 6604.07, 6606]
+            },
+          ]
+        }],
+          chart: {
+          type: 'candlestick',
+          height: 350
+        },
+        title: {
+          text: 'CandleStick Chart',
+          align: 'left'
+        },
+        xaxis: {
+          type: 'datetime'
+        },
+        yaxis: {
+          tooltip: {
+            enabled: true
+          }
+        }
+        };
+
+        var chart = new ApexCharts(document.querySelector("#candle"), options);
+        chart.render();
+                  </script>
+                </div>
+             </div>
+        </div>
+            
+<!--Coin Analatics 2-->                
+        <div>
+          <div class="grid grid-cols-12 mt-2  bg-gray-100 font-medium">
+            <div class="col-span-12 lg:col-span-6 rounded-xl  m-4 p-6 bg-white min-w-500px" >
+              <div>
+                <div class="flex">
+                <div class="w-[65%] h-[50px] text-[20px] mt-4"><p>Coin Analytics</p></div>
+                <div class="text-gray-500 mt-4"><p class="border rounded p-2">currency <span class="text-black">USD</span></p>
+                </div>
+              </div>
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md relative">
+                <div class="inline-flex gap-2"><img class="mt-[4px] rounded-full " src="https://i.imgflip.com/5vxxp2.png" height="35px" width="35px" alt=""><span class="mt-3">Bitcoin</span></div>
+                <div class=""><p class="mt-3">$55,000.00</p></div>
+                <div class=""><p class="text-green-500 mt-3">+3.85%</p></div>
+              </div>
+
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md">
+                <div class="inline-flex gap-2"><img class="mt-[10px] rounded-full " src="https://www.citypng.com/public/uploads/preview/ethereum-eth-round-logo-icon-png-701751694969815akblwl2552.png" height="35px" width="35px" alt=""><span class="mt-3">Ethereum</span></div>
+                <div class=""><p class="mt-3">$55,000.00</p></div>
+                <div class=""><p class="text-red-500 mt-3">-2.85%</p></div>
+              </div>
+
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md">
+                <div class="inline-flex gap-2"><img class="mt-[10px] rounded-full " src="https://www.liblogo.com/img-logo/so2809s56c-solana-logo-solana-crypto-logo-png-file-png-all.png" height="35px" width="35px" alt=""><span class="mt-3">Solana</span></div>
+                <div class=""><p class="mt-3">$55,000.00</p></div>
+                <div class=""><p class="text-green-500 mt-3">+3.85%</p></div>
+              </div>
+
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md">
+                <div class="inline-flex gap-2"><img class="mt-[10px] rounded-full " src="https://assets-cdn.trustwallet.com/blockchains/litecoin/info/logo.png" height="35px" width="35px" alt=""><span class="mt-3">Litecoin</span></div>
+                <div class=""><p class="mt-3">$55,000.00</p></div>
+                <div class=""><p class="text-green-500 mt-3">+3.85%</p></div>
+              </div>
+
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md">
+                <div class="inline-flex gap-2"><img class="mt-[10px] rounded-full " src="https://altcoinsbox.com/wp-content/uploads/2023/01/dogecoin-logo.png" height="35px" width="35px" alt=""><span class="mt-3">Dogecoin</span></div>
+                <div class=""><p class="mt-3">$15,000.00</p></div>
+                <div class=""><p class="text-red-500 mt-3">-2.85%</p></div>
+              </div>
+
+              <div class="flex justify-between gap-2 bg-gray-200 mt-2 p-2 pb-4 rounded-md">
+                <div class="inline-flex gap-2"><img class="mt-[10px] rounded-full " src="https://i.imgflip.com/5vxxp2.png" height="35px" width="35px" alt=""><span class="mt-3">Crypto</span></div>
+                <div class=""><p class="mt-3">$15,000.00</p></div>
+                <div class=""><p class="text-red-500 mt-3">-2.85%</p></div>
+              </div>
+              </div>
+              
+            </div>
+<!--My Orders-->
+            <div class="col-span-12 lg:col-span-6">
+              <div class="col-span-12 lg:col-span-6 rounded-xl ms-1  m-4 p-6 bg-white">
+              <div class="flex">
+                <div class="w-[70%] h-[50px] text-[20px] mt-4"><p>My Orders</p></div>
+                <div class="text-gray-500 mt-4"><p class="border rounded py-1 px-7"><span class="text-black">today</span></p>
+                </div>
+              </div>
+
+              <div class="border rounded-xl">
+                <div class="flex justify-between gap-5  bg-gray-200 border-t rounded-xl p-4 pb-4 font-medium text-[17px]">
+                <div class="">Rate</div>
+                <div class="">Amount ETH</div>
+                <div class="">Price PLN</div>
+                <div class="">Action</div>
+              </div>
+
+              <div class="flex justify-between gap-1  p-4 pb-4 border-t">
+                <div class=" text-green-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-red-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-green-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-green-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-red-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-red-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+
+              <div class="flex justify-between gap-1   p-4 pb-4 border-t">
+                <div class=" text-green-500">0.265415.00</div>
+                <div class=" text-gray-500">29.4251512</div>
+                <div class=" text-gray-500">2.154</div>
+                <div class=" text-red-500">X</div>
+              </div>
+              </div>
+              
+            </div>
+            </div>
+
+          </div>
+<!--Recent Transactions-->
+          <div class="grid grid-col-12 bg-gray-100">
+            <div class="bg-white col-span-12 bg-gray-100 m-4 overflow-x-auto rounded-xl">
+              <div class="flex mt-5 ms-4">
+                <div class="w-[90%] font-medium text-[20px]">Recent Transaction</div>
+                <div class="w-[10%] text-blue-500">View All</div>
+              </div>
+              <div class="col-span-12 bg-gray-100 m-4 overflow-x-auto ">
+              <div class="border rounded-xl bg-white min-w-max whitespace-nowrap">
+                
+                <div class="flex justify-between gap-1  bg-gray-200 border-t rounded-xl p-1 px-5 font-medium text-[17px]">
+                <div class="">Ast</div>
+                <div class="">Date & Time</div>
+                <div class="">Amount</div>
+                <div class="">Address</div>
+                <div class="">Status</div>
+              </div>
+
+              <div class="flex justify-between gap-10 p-1 px-3  border-t">
+                <div><p class="mt-3"><span class="bg-green-100 text-green-500 py-2 px-3 rounded-full">↗</span><span class="text-gray-500 ms-1 font-medium">Bitcoin</span></p></div>
+                <div><p><span class="font-medium">10:34 AM</span><br><span class=" text-[15px] text-gray-500">27 Mar 2024</span></p></div>
+                <div><p><span class="font-medium">+ 0.431 BTC</span><br><span class=" text-[15px] text-gray-500">$3,480.90</span></p></div>
+                <div class="text-gray-500 mt-3">Abc.........np562</div>
+                <div class="m-3"><span class="bg-green-100 text-green-500 px-3 py-1 rounded">Completed</span></div>
+              </div>
+
+              <div class="flex justify-between gap-10 px-3  p-1 border-t">
+                <div><p class="mt-3"><span class="bg-red-100 text-red-500 py-2 px-3 rounded-full">↙</span><span class="text-gray-500 ms-1 font-medium">Bitcoin</span></p></div>
+                <div><p><span class="font-medium">10:34 AM</span><br><span class=" text-[15px] text-gray-500">27 Mar 2024</span></p></div>
+                <div><p><span class="font-medium">+ 0.431 BTC</span><br><span class=" text-[15px] text-gray-500">$3,480.90</span></p></div>
+                <div class="text-gray-500 mt-3">Abc.........np562</div>
+                <div class="m-3"><span class="bg-red-100 text-red-500 px-3 py-1 rounded">Terminated</span></div>
+              </div>
+
+              <div class="flex justify-between gap-10 px-3  p-1 border-t">
+                <div><p class="mt-3"><span class="bg-green-100 text-green-500 py-2 px-3 rounded-full">↗</span><span class="text-gray-500 ms-1 font-medium">Bitcoin</span></p></div>
+                <div><p><span class="font-medium">10:34 AM</span><br><span class=" text-[15px] text-gray-500">27 Mar 2024</span></p></div>
+                <div><p><span class="font-medium">+ 0.431 BTC</span><br><span class=" text-[15px] text-gray-500">$3,480.90</span></p></div>
+                <div class="text-gray-500 mt-3">Abc.........np562</div>
+                <div class="m-3"><span class="bg-green-100 text-green-500 px-3 py-1 rounded">Completed</span></div>
+              </div>
+
+              <div class="flex justify-between gap-10 px-3  p-1 border-t">
+                <div><p class="mt-3"><span class="bg-red-100 text-red-500 py-2 px-3 rounded-full">↙</span><span class="text-gray-500 ms-1 font-medium">Bitcoin</span></p></div>
+                <div><p><span class="font-medium">10:34 AM</span><br><span class=" text-[15px] text-gray-500">27 Mar 2024</span></p></div>
+                <div><p><span class="font-medium">+ 0.431 BTC</span><br><span class=" text-[15px] text-gray-500">$3,480.90</span></p></div>
+                <div class="text-gray-500 mt-3">Abc.........np562</div>
+                <div class="m-3"><span class="bg-red-100 text-red-500 px-3 py-1 rounded">Terminated</span></div>
+              </div>
+
+              <div class="flex justify-between gap-10 px-3  p-1 border-t">
+                <div><p class="mt-3"><span class="bg-green-100 text-green-500 py-2 px-3 rounded-full">↗</span><span class="text-gray-500 ms-1 font-medium">Bitcoin</span></p></div>
+                <div><p><span class="font-medium">10:34 AM</span><br><span class=" text-[15px] text-gray-500">27 Mar 2024</span></p></div>
+                <div><p><span class="font-medium">+ 0.431 BTC</span><br><span class=" text-[15px] text-gray-500">$3,480.90</span></p></div>
+                <div class="text-gray-500 mt-3">Abc.........np562</div>
+                <div class="m-3"><span class="bg-green-100 text-green-500 px-3 py-1 rounded">Completed</span></div>
+              </div>
+
+              
+
+              </div>
+            </div>
+            </div>
+            
+
+          </div>
+        </div>
+        </div>
+
+<!--My Cards-->
+        <div class=" col-span-12 lg:col-span-4">
+            <div class=" bg-white mt-6 me-5  rounded-xl">
+                <div class="flex">
+                    <div class="font-medium text-[18px] w-[50%] mt-3 ms-3">My Cards</div>
+                    <div class="w-[50%] flex justify-end mt-3">
+                        <div class="me-3"><button class="border rounded border-blue-500 text-blue-500 hover:text-white hover:bg-blue-500 px-2 py-1"> + Button</button></div>
+                    </div>
+                </div>
+                <div>
+                  <div class=" mx-5 mt-5 relative">
+<div class="swiper progress-slide-carousel swiper-container relative">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+  <div class=" rounded-2xl h-[200px] w-full">
+    <img src="https://assets-global.website-files.com/65d1ede31595a1bc4d458b82/6628bece5bf9a3d4f388bbcf_frame-91-6628bec0f19a7.webp" class="w-full h-[250px]" alt="">
+  </div>
+</div>
+<div class="swiper-slide">
+  <div class=" rounded-2xl h-[200px] w-full">
+    <img src="https://assets-global.website-files.com/65d1ede31595a1bc4d458b82/6628bece5bf9a3d4f388bbcf_frame-91-6628bec0f19a7.webp" class="w-full h-[250px]" alt="">
+  </div>
+</div>
+<div class="swiper-slide">
+  <div class=" rounded-2xl h-[200px] w-full">
+    <img src="https://assets-global.website-files.com/65d1ede31595a1bc4d458b82/6628bece5bf9a3d4f388bbcf_frame-91-6628bec0f19a7.webp" class="w-full h-[250px]" alt="">
+  </div>
+</div>
+</div>
+<div class="swiper-pagination !bottom-2 !top-auto !w-80 right-0 mx-auto bg-gray-100"></div>
+</div>
+</div>
+                </div>
+                <script>
+var swiper = new Swiper(".progress-slide-carousel", {
+loop: true,
+fraction: true,
+autoplay: {
+  delay: 1700,
+  disableOnInteraction: false,
+},
+pagination: {
+  el: ".progress-slide-carousel .swiper-pagination",
+  type: "progressbar",
+},
+});
+</script>
+
+<!--Total Balance-->
+            </div>
+            <div class="bg-white me-4 rounded-xl mt-5">
+              <div class="p-10">
+                <p class="text-gray-500 text-[14px] ">Total Balance</p>
+              <p class="font-medium text-[25px]">$320,320.00</p>
+              <div class="flex border border-gray-400 rounded-md h-[50px] bg-gray-100 mt-5">
+                <div class="w-[50%] p-1"><button onclick="hideTemporarily()" class="text-blue-500 active:bg-blue-500 active:text-white w-full h-full rounded-md">Buy</button></div>
+                <div class="w-[50%] p-1"><button onclick="hideTemporarily()" class="text-blue-500 active:bg-blue-500 active:text-white w-full h-full rounded-md">Sell</button></div>
+              </div>
+              <div id="content">
+                <p  class="font-medium text-[18px] mt-5">Estimated Purchase Value</p>
+              <div class="w-full border border-gray-400 rounded-md inline-flex mt-3"><input type="number" placeholder="Estimated Value" class=" w-full h-[50px] ps-2"><span class="pt-4 pe-4 ps-4 bg-gray-200 font-medium">BTC</span></div>
+              <p class="font-medium text-[18px] mt-5">Trade Value</p>
+              <div class="w-full border border-gray-400 rounded-md inline-flex mt-3"><input type="number" placeholder="Trade Value" class="w-full h-[50px] ps-2"><span class="pt-3 pe-3 ps-3 bg-gray-200 font-medium">USD</span></div>
+              <p class="font-medium text-[18px] mt-5">Trade Value</p>
+              <textarea placeholder="Enter Address" class="border border-gray-400 mt-3 w-full rounded-md h-20 ps-2"></textarea>
+              <p class="text-gray-500 text-[14px] mt-5 ">Total Balance</p>
+              <p class="font-medium text-orange-400 text-[21px]">$320,320.00</p>
+              <div>
+                <button class="w-full bg-blue-600 rounded-md text-white h-[40px] mt-6">Transfer Now</button>
+              </div>
+              </div>
+              </div>
+              <script>
+  function activate(clickedBtn) {
+    // Remove 'active' from all buttons
+    document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+
+    // Add 'active' to the clicked one
+    clickedBtn.classList.add('active');
+  }
+</script>
+
+              <script>
+  function hideTemporarily() {
+    const content = document.getElementById("content");
+
+    // Make it invisible (opacity 0)
+    content.classList.add("opacity-0");
+
+    // After 300ms, make it visible again
+    setTimeout(() => {
+      content.classList.remove("opacity-0");
+    }, 300);
+  }
+</script>
+              
+            </div>
+
+            <div class="bg-white me-4 rounded-xl mt-5 h-[450px]">
+              <div class="p-6">
+                <div class="flex">
+                  <div class="font-medium text-[20px] w-[80%]">User Activates </div>
+                  <div>
+                    <div class="border rounded-md p-1">This week</div>
+                  </div>
+                </div>
+                <div class="relative">
+                  <div class="flex h-[80px] w-[80px] rounded-full flex justify-center shadow ms-[80%]"><p class="mt-[30%] font-medium text-[20px]">30%</p></div>
+                  <div class="absolute ms-[100px]" id="chart">
+                    <script>
+                      var options = {
+          series: [44, 55],
+          chart: {
+          type: 'donut',
+        },
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            chart: {
+              width: 400
+            },
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }]
+        };
+
+        var chart = new ApexCharts(document.querySelector("#chart"), options);
+        chart.render();
+                    </script>
+                  </div>
+                  <div class="flex h-[80px] w-[80px] rounded-full flex justify-center shadow mt-[35%]"><p class="mt-[30%] font-medium text-[20px]">25%</p></div>
+                </div>
+                <div>
+                  <div class="flex mt-3">
+                    <div class=" w-[60%]">
+                      <div class="flex"><div class="h-3 w-3 rounded bg-blue-500 mt-2"></div><div class="text-gray-500 ms-1"> Visits By Day: <span class="font-medium text-black">20,000</span></div></div>
+                    </div>
+                    <div>
+                      <div class="flex"><div class="h-3 w-3 rounded bg-orange-500 mt-2"></div><div class="text-gray-500 ms-1"> Referral Join: <span class="font-medium text-black">25,000 </span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+    </div>
+
+
+
+<!--footer-->
+    </div>
+    <div class="flex bg-white mt-2 h-auto text-[16px] text-gray-500">
+  <div class="w-[50%] ms-4 mt-5 mb-5 font-medium">© 2025 WowDash. All Rights Reserved.</div>
+  <div class="flex justify-end w-[50%] me-4 mt-5 mb-5 font-medium gap-1">Made by <span class="text-blue-500"> wowtheme7</span></div>
+  
+</div>
+    </div>
+  </div>
+  </div>
+
+</body>
+</html>
